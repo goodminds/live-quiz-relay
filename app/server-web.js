@@ -256,7 +256,7 @@ function setTo(b){const o={...SET};if(Array.isArray(b.words))SET.words=wordList(
   if(SET.hot!==o.hot)tell('keys '+SET.hot);if(SET.ppt!==o.ppt){spFails=0;if(SET.ppt)slides();else if(sp){const x=sp;sp=null;SL.on=false;SL.st={show:false};SL.sock?.destroy();x.kill?.()}}}
 
 /* ---- web server ---- */
-const TYPES={'.html':'text/html; charset=utf-8','.pdf':'application/pdf','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.ico':'image/x-icon','.png':'image/png','.jpg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+const TYPES={'.html':'text/html; charset=utf-8','.pdf':'application/pdf','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.ico':'image/x-icon','.png':'image/png','.mp4':'video/mp4','.jpg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 const FILES=new Map(fs.readdirSync(PUB).map(f=>['/'+f,path.join(PUB,f)]));FILES.set('/',path.join(PUB,'phone.html'));
 const PRESENTER=new Set(['/host','/editor','/results','/presenter','/presenter.html','/host.html','/editor.html','/results.html']);FILES.set('/results',path.join(PUB,'results.html'));FILES.set('/presenter',path.join(PUB,'presenter.html'));FILES.set('/host',path.join(PUB,'host.html'));FILES.set('/editor',path.join(PUB,'editor.html'));FILES.set('/training',path.join(PUB,'training.html'));for(const p of ['/help','/about','/license'])FILES.set(p,path.join(PUB,'info.html')); // open to phones too: students can read the privacy terms
 const VERSION=require('./package.json').version;
@@ -318,7 +318,7 @@ function refresh(n){ // the set was edited during a session: keep votes unless t
 const server=http.createServer(async(req,res)=>{try{
   const u=new URL(req.url,'http://x'),P=u.pathname,M=req.method,local=/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(req.headers.host||'');
   res.setHeader('x-content-type-options','nosniff');res.setHeader('referrer-policy','no-referrer');res.setHeader('x-frame-options','DENY');
-  res.setHeader('content-security-policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('content-security-policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'");
   if(P==='/api/ping'){res.writeHead(200,{'content-type':'text/plain','cache-control':'no-store','access-control-allow-origin':'*'});return res.end(PING)}
   if(P==='/api/version')return json(res,200,{version:VERSION});
   // phones

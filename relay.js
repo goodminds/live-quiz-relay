@@ -3,9 +3,9 @@
 // The folder "app" is the phone and tablet version. Open it at /app/ and add it to the home screen.
 'use strict';
 const http=require('http'),crypto=require('crypto'),fs=require('fs'),path=require('path');
-const APPDIR=path.join(__dirname,'app'),APP=new Map(),TYPE={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',webmanifest:'application/manifest+json',png:'image/png',webp:'image/webp',woff2:'font/woff2',txt:'text/plain; charset=utf-8'};
+const APPDIR=path.join(__dirname,'app'),APP=new Map(),TYPE={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',webmanifest:'application/manifest+json',png:'image/png',webp:'image/webp',mp4:'video/mp4',woff2:'font/woff2',txt:'text/plain; charset=utf-8'};
 try{for(const f of fs.readdirSync(APPDIR))APP.set('/app/'+f,{t:TYPE[f.split('.').pop()]||'application/octet-stream',b:fs.readFileSync(path.join(APPDIR,f))});APP.set('/app/',APP.get('/app/app.html'))}catch{}
-const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+const CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 const KEY=process.env.RELAY_KEY||'';if(KEY.length<16){console.error('Set RELAY_KEY (copy it from the quiz: Settings).');process.exit(1)}
 const hash=x=>crypto.createHash('sha256').update(String(x||'')).digest(),isKey=k=>crypto.timingSafeEqual(hash(k),hash(KEY));
 let V='',seen=0,n=0;const queue=[],pending=new Map(),pulls=new Set(),cache=new Map();let bytes=0;
