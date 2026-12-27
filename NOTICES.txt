@@ -1,0 +1,20 @@
+Third-party software supplied with Live Quiz PRO
+
+cloudflared (bin/cloudflared.exe, and inside the Mac and Android versions), Cloudflare, Inc. Apache License 2.0: see cloudflared-Apache-2.0.txt
+Source: https://github.com/cloudflare/cloudflared
+
+IBM Plex fonts (public/ibm-plex-*.woff2), Copyright 2018 IBM Corp. SIL Open Font License 1.1: see IBM-Plex-OFL-1.1.txt
+
+QR Code Generator for JavaScript (public/qrcode.js), Copyright (c) 2009 Kazuhiko Arase. MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+PDF.js (public/pdf.min.mjs, public/pdf.worker.min.mjs), Copyright Mozilla Foundation. Apache License 2.0: see pdfjs-Apache-2.0.txt
+Source: https://github.com/mozilla/pdf.js
+
+Node.js (runtime folder of the Windows and Mac versions), Copyright Node.js contributors. MIT License and the licences of its parts: see Node.js-LICENSE.txt in the same folder as this file, when Node.js is supplied.
+Source: https://github.com/nodejs/node

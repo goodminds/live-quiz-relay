@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: live-quiz
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /_ok
+    autoDeployTrigger: "off"
+    envVars:
+      - key: RELAY_KEY
+        sync: false
